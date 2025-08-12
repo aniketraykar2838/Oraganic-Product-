@@ -1,0 +1,35 @@
+<div class="contact-container">
+  <h2>📞 Contact Us</h2>
+
+  <form (ngSubmit)="submitForm()" #contactForm="ngForm">
+    <label>
+      Name:
+      <input type="text" [(ngModel)]="user.name" name="name" required />
+    </label>
+
+    <label>
+      Phone Number:
+      <input type="tel" [(ngModel)]="user.phone" name="phone" required maxlength="10" pattern="[0-9]{10}" />
+    </label>
+
+    <label>
+      Message:
+      <textarea [(ngModel)]="user.message" name="message" required></textarea>
+    </label>
+
+    <button type="button" (click)="sendOtp()" [disabled]="otpSent">Send OTP</button>
+
+    <div *ngIf="otpSent">
+      <label>
+        Enter OTP:
+        <input type="text" [(ngModel)]="enteredOtp" name="otp" required maxlength="4" />
+      </label>
+      <button type="button" (click)="verifyOtp()">Verify OTP</button>
+    </div>
+
+    <div class="success" *ngIf="otpVerified">✅ OTP Verified</div>
+    <div class="error" *ngIf="otpError">❌ Invalid OTP. Try again.</div>
+
+    <button type="submit" [disabled]="!otpVerified">Submit</button>
+  </form>
+</div>

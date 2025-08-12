@@ -1,0 +1,53 @@
+.track-order {
+  padding: 40px;
+  max-width: 600px;
+  margin: auto;
+  background: #f9fff4;
+  font-family: 'Segoe UI', sans-serif;
+  border-radius: 8px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background: green;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.progress-bar {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.progress-bar div {
+  width: 23%;
+  padding: 8px;
+  background: #ccc;
+  text-align: center;
+  border-radius: 5px;
+  color: white;
+  font-size: 14px;
+}
+
+.progress-bar .active {
+  background: green;
+}
+
+.error {
+  color: red;
+  margin-top: 20px;
+  font-weight: bold;
+  text-align: center;
+}

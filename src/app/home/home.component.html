@@ -1,0 +1,93 @@
+<!-- 🌿 Hero Section -->
+<section class="hero-section">
+  <!-- <div class="overlay">
+    <h1>Organic Products for Healthy Life</h1>
+    <p>Fresh • Natural • Sustainable</p>
+  </div> -->
+</section>
+
+<!-- 🛒 Product Grid -->
+<!-- 📦 Product Listing -->
+<div class="product-list">
+  <div class="product-card" *ngFor="let product of products">
+    <img [src]="product.image" [alt]="product.alt" class="product-img">
+    <h3>{{ product.name }}</h3>
+    <p>₹{{ product.price }} <span class="discount">({{ product.discount }}% OFF)</span></p>
+
+    <!-- ➕➖ Quantity Controls -->
+    <div class="quantity-controls">
+      <button (click)="decreaseQty(product)">-</button>
+      <span>{{ product.quantity }}</span>
+      <button (click)="increaseQty(product)">+</button>
+    </div>
+
+    <button class="add-btn" (click)="addToCart(product)">Add to Cart</button>
+  </div>
+</div>
+
+<!-- 🛒 Cart Summary -->
+<div class="cart-summary">
+  <h2>Your Cart ({{ cart.length }} items)</h2>
+  <div *ngFor="let item of cart" class="cart-item">
+    <p>{{ item.name }} (x{{ item.quantity }}) - ₹{{ item.price }} each</p>
+    <button (click)="removeItem(item)">Remove</button>
+  </div>
+
+  <!-- ✅ Example in navbar.component.html or cart.component.html -->
+<div *ngIf="cart.length > 0" class="cart-summary">
+  <p>Total: ₹{{ getTotalPrice() | number: '1.2-2' }}</p>
+  <button (click)="placeOrder()" class="place-order-btn">Place Order</button>
+</div>
+
+
+<!-- ✉️ Newsletter Subscription -->
+<!-- <div class="newsletter">
+  <h3>Subscribe to our Newsletter</h3>
+  <input type="email" [(ngModel)]="newsletterEmail" placeholder="Enter your email">
+  <button (click)="subscribeNewsletter()">Subscribe</button>
+  <p *ngIf="newsletterSuccess" class="success-msg">Thank you for subscribing!</p>
+</div> -->
+
+
+<!-- 🌿 Blog / Organic Tips Section -->
+<section class="blog-section">
+  <h2>📰 Organic Tips & Articles</h2>
+  <div class="blog-grid">
+    <div class="blog-card" *ngFor="let blog of blogs">
+      <img [src]="blog.image" [alt]="blog.alt">
+      <h3>{{ blog.title }}</h3>
+      <p>{{ blog.description }}</p>
+      <a [routerLink]="blog.link">Read More →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- 🎥 Organic Farming Video Section -->
+
+
+<!-- 📦 Categories Section -->
+<section class="categories-section">
+  <h2>Popular Categories</h2>
+  <div class="categories-container">
+    <div class="category-card" *ngFor="let category of categories">
+      <img [src]="category.image" [alt]="category.name">
+      <h3>{{ category.name }}</h3>
+    </div>
+  </div>
+</section>
+
+
+<!-- ✉️ Newsletter -->
+<!-- <section class="newsletter">
+  <h2>Subscribe to Our Newsletter</h2>
+  <input
+    type="email"
+    [(ngModel)]="newsletterEmail"
+    placeholder="Enter your email"
+  />
+  <button (click)="subscribeNewsletter()">Subscribe</button>
+  <p *ngIf="newsletterSuccess" class="success-msg">
+    ✅ Subscribed successfully!
+  </p>
+</section> -->

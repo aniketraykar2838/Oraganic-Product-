@@ -1,0 +1,16 @@
+<h2>🧾 Order Summary</h2>
+
+<div *ngIf="cartItems.length > 0; else emptyCart">
+  <div *ngFor="let item of cartItems">
+    <h4>{{ item.name }} (x{{ item.quantity }})</h4>
+    <p>Price: ₹{{ item.price }} | Discount: {{ item.discount }}%</p>
+    <p>Subtotal: ₹{{ (item.price - item.price * item.discount / 100) * item.quantity }}</p>
+    <hr>
+  </div>
+
+  <h3>✅ Total Price: ₹{{ totalPrice }}</h3>
+</div>
+
+<ng-template #emptyCart>
+  <p>Your cart is empty. Please go back and add items.</p>
+</ng-template>

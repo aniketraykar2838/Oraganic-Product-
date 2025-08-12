@@ -1,0 +1,18 @@
+.hero-section {
+  background: url('/assets/organics.jpeg') no-repeat center center / cover;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #201616;
+  text-align: center;
+  position: relative;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.hero-overlay {
+  background-color: rgba(255, 255, 255, 0.6); /* optional light overlay */
+  padding: 30px;
+  border-radius: 10px;
+  max-width: 90%;
+}

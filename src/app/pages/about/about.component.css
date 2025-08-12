@@ -1,0 +1,46 @@
+.about-page {
+  padding: 40px 20px;
+  font-family: 'Segoe UI', sans-serif;
+  line-height: 1.7;
+  background: #fdfdfd;
+  color: #333;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.about-page h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+  color: #388e3c;
+}
+
+.about-page h2 {
+  margin-top: 30px;
+  font-size: 28px;
+  color: #2e7d32;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.about-page h2:hover {
+  color: #1b5e20;
+}
+
+.about-page p, .about-page ul {
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+.about-page ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.about-page li {
+  margin-bottom: 8px;
+}
+
+.brand {
+  color: #43a047;
+  font-weight: bold;
+}

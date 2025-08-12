@@ -1,0 +1,50 @@
+<div class="login-page">
+  <h2>🌿 Welcome Back</h2>
+  <p class="subtitle">Login to Your Organic Account</p>
+
+  <form #loginForm="ngForm" (ngSubmit)="onLogin()">
+    <!-- Email -->
+    <label>Email Address</label>
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="email"
+      required
+      placeholder="Enter your email"
+    />
+    <div class="error" *ngIf="loginForm.submitted && !email">* Email is required</div>
+
+    <!-- Password -->
+    <label>Password</label>
+    <div class="password-box">
+      <input
+        [type]="showPassword ? 'text' : 'password'"
+        name="password"
+        [(ngModel)]="password"
+        required
+        placeholder="Enter your password"
+      />
+      <span class="eye" (click)="togglePassword()">👁️</span>
+    </div>
+    <div class="error" *ngIf="loginForm.submitted && !password">* Password is required</div>
+
+    <!-- Remember Me -->
+    <div class="extras">
+      <label>
+        <input type="checkbox" [(ngModel)]="rememberMe" name="rememberMe" />
+        Remember me
+      </label>
+      <a routerLink="/forgot-password" class="forgot-link">Forgot Password?</a>
+
+    </div>
+
+    <!-- Login Button -->
+    <button type="submit">Login</button>
+
+    <!-- Signup -->
+    <p class="signup">
+      Don’t have an account?
+      <a routerLink="/signup">Sign up</a>
+    </p>
+  </form>
+</div>

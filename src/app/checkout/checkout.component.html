@@ -1,0 +1,49 @@
+<div class="checkout-wrapper" *ngIf="!orderConfirmed">
+  <h2>🛒 Checkout</h2>
+
+  <!-- Cart Summary -->
+  <div class="cart-summary">
+    <h3>Your Cart</h3>
+   
+   
+  </div>
+
+  <!-- Address Form -->
+  <form [formGroup]="checkoutForm" (ngSubmit)="confirmOrder()">
+    <h3>📍 Delivery Address</h3>
+    <input type="text" formControlName="fullName" placeholder="Full Name" />
+    <input type="text" formControlName="phone" placeholder="Phone Number" />
+    <textarea formControlName="address" placeholder="Full Address"></textarea>
+    <input type="text" formControlName="city" placeholder="City" />
+    <input type="text" formControlName="zip" placeholder="PIN Code" />
+
+    <!-- Payment Options -->
+    <h3>💳 Payment Method</h3>
+    <label><input type="radio" formControlName="payment" value="UPI" /> UPI</label>
+    <label><input type="radio" formControlName="payment" value="Card" /> Credit/Debit Card</label>
+    <label><input type="radio" formControlName="payment" value="COD" /> Cash on Delivery</label>
+
+    <!-- Conditional Payment Info -->
+    <div *ngIf="selectedPayment === 'UPI'" class="payment-box">
+      <input type="text" formControlName="upiId" placeholder="Enter UPI ID (e.g., name@upi)" />
+    </div>
+
+    <div *ngIf="selectedPayment === 'Card'" class="payment-box">
+      <input type="text" formControlName="cardNumber" placeholder="Card Number" maxlength="16" />
+      <input type="text" formControlName="expiry" placeholder="MM/YY" maxlength="5" />
+      <input type="text" formControlName="cvv" placeholder="CVV" maxlength="3" />
+    </div>
+
+    <div *ngIf="selectedPayment === 'COD'" class="payment-box">
+      <p>📦 You will pay in cash upon delivery.</p>
+    </div>
+
+    <button type="submit">✅ Confirm Order</button>
+  </form>
+</div>
+
+<!-- Success Message -->
+<div class="success-msg" *ngIf="orderConfirmed">
+  <h2>✅ Thank You! Your order is confirmed.</h2>
+  <p>We will deliver your organic products soon. 🌿</p>
+</div>

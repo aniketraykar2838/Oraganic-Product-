@@ -1,0 +1,65 @@
+<div class="about-page">
+  <!-- 🌿 Intro Section -->
+  <section class="intro">
+    <h1>About <span class="brand">Organic Life™</span></h1>
+    <p>
+      At <strong>Organic Life</strong>, we believe in the power of nature to heal, nourish, and thrive.
+      We're committed to offering <strong>100% certified organic products</strong> that are free from harmful chemicals and pesticides.
+    </p>
+  </section>
+
+  <!-- 🌱 Our Mission -->
+  <section class="mission" (click)="toggleSection('mission')">
+    <h2>🌱 Our Mission</h2>
+    <p *ngIf="sections.mission">
+      Our mission is to bring safe, healthy, and sustainable organic products to every home.
+      We work closely with farmers to ensure each product meets the highest organic standards.
+    </p>
+  </section>
+
+  <!-- 🚜 Organic Farming -->
+  <section class="farming" (click)="toggleSection('farming')">
+    <h2>🚜 About Our Organic Farming</h2>
+    <p *ngIf="sections.farming">
+      We follow traditional and eco-friendly farming techniques — composting, natural fertilization, and crop rotation.
+      We never use synthetic chemicals or GMOs. Our produce is harvested with love, care, and a commitment to the environment.
+    </p>
+  </section>
+
+  <!-- 🌿 Our Core Values -->
+  <section class="values" (click)="toggleSection('values')">
+    <h2>🌿 Our Core Values</h2>
+    <ul *ngIf="sections.values">
+      <li>✅ 100% Certified Organic</li>
+      <li>🌾 Empowering Local Farmers</li>
+      <li>♻️ Environmental Sustainability</li>
+      <li>❤️ Health & Wellness First</li>
+      <li>🛡️ Quality and Transparency</li>
+    </ul>
+  </section>
+
+  <!-- 🏅 Certifications -->
+  <section class="certifications" (click)="toggleSection('certifications')">
+    <h2>🏅 Certifications & Standards</h2>
+    <p *ngIf="sections.certifications">
+      We adhere to globally recognized certifications such as USDA Organic, India Organic, FSSAI, and ECOCERT.
+      Every product is rigorously tested to ensure compliance with organic regulations.
+    </p>
+  </section>
+
+  <!-- 🌏 Sustainability & Environment -->
+  <section class="sustainability" (click)="toggleSection('sustainability')">
+    <h2>🌏 Sustainability & Our Planet</h2>
+    <p *ngIf="sections.sustainability">
+      Sustainability is at the heart of our mission. We use eco-friendly packaging, promote waste-free supply chains, and support water and soil conservation.
+    </p>
+  </section>
+
+  <!-- 💚 Customer Promise -->
+  <section class="promise" (click)="toggleSection('promise')">
+    <h2>💚 Our Promise to You</h2>
+    <p *ngIf="sections.promise">
+      Your health, trust, and satisfaction matter to us. We're here to provide you with organic products that are fresh, safe, and ethically sourced — always.
+    </p>
+  </section>
+</div>

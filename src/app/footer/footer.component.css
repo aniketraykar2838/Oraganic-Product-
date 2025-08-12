@@ -1,0 +1,166 @@
+/* 🌿 Footer Styles */
+.footer {
+  background-color: #1b3823;
+  color: #fff;
+  padding: 40px 20px 20px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: auto;
+  gap: 30px;
+}
+
+/* 🟢 Sections Styling */
+.footer-section {
+  flex: 1 1 250px;
+  min-width: 220px;
+}
+
+/* 🔸 About */
+.footer-section.about h3,
+.footer-section.links h3,
+.footer-section.newsletter h3,
+.footer-section.contact h3,
+.footer-section.social h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #f4dc8e;
+}
+
+/* 🔸 Newsletter + Brand Logo */
+.footer-section.newsletter .brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.footer-section.newsletter .brand-logo img {
+  width: 40px;
+  height: 40px;
+}
+
+/* ✉️ Email Input */
+.footer-section.newsletter input[type="email"] {
+  padding: 10px;
+  width: 80%;
+  border-radius: 5px;
+  border: none;
+  margin: 10px 0;
+}
+
+.footer-section.newsletter button {
+  padding: 10px 20px;
+  background-color: #f4dc8e;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.footer-section.newsletter button:hover {
+  background-color: #e3c84c;
+}
+
+/* ✅ Success & Error Messages */
+.success-msg {
+  color: #a2f5a2;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.error-msg {
+  color: #ffb3b3;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* 💳 Payment Icons */
+.payment-icons {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.payment-icons img {
+  width: 40px;
+  height: auto;
+}
+
+/* 🔗 Quick Links */
+.footer-section.links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section.links ul li {
+  margin: 6px 0;
+}
+
+.footer-section.links ul li a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-section.links ul li a:hover {
+  color: #f4dc8e;
+}
+
+/* ☎️ Contact Info */
+.footer-section.contact p {
+  margin: 6px 0;
+}
+
+/* 📱 Social Media Icons */
+.social-icons {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.social-icons img {
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  transition: transform 0.3s;
+}
+
+.social-icons img:hover {
+  transform: scale(1.1);
+}
+
+/* 🟫 Footer Bottom */
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #3e5f49;
+  padding-top: 15px;
+  margin-top: 30px;
+  font-size: 14px;
+  color: #ccc;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-section {
+    width: 100%;
+    margin-bottom: 30px;
+  }
+
+  .footer-section.newsletter input[type="email"] {
+    width: 90%;
+  }
+}

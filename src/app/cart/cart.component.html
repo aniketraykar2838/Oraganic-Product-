@@ -1,0 +1,33 @@
+<!-- Banner -->
+<div class="banner">
+  <h1>{{ heading }}</h1>
+  <p>{{ note }}</p>
+</div>
+
+<!-- Product List -->
+
+
+<hr>
+
+<!-- Cart Section -->
+<h1>{{ heading }}</h1>
+<p class="note">{{ note }}</p>
+
+<div class="cart" *ngIf="cart.length > 0">
+  <h2>Your Cart</h2>
+  <div *ngFor="let item of cart" class="cart-item">
+    <h4>{{ item.name }}</h4>
+    <p>₹{{ item.price }} × {{ item.quantity }} ({{ item.discount }}% off)</p>
+    <button (click)="decreaseQty(item)">-</button>
+    <span>{{ item.quantity }}</span>
+    <button (click)="increaseQty(item)">+</button>
+    <button (click)="removeItem(item)">Remove</button>
+  </div>
+  <h3>Total Price: ₹{{ getTotalPrice().toFixed(2) }}</h3>
+  <button (click)="placeOrder()">Place Order</button>
+</div>
+
+<!-- Empty Cart Message -->
+<div *ngIf="cart.length === 0">
+  <p>Your cart is empty. 🛒</p>
+</div>

@@ -1,0 +1,25 @@
+
+<div class="track-order">
+  <h2>📦 Track Your Order</h2>
+
+  <form (ngSubmit)="trackOrder()" #form="ngForm">
+    <input type="text" name="orderId" [(ngModel)]="orderId" required placeholder="Enter your Order ID" />
+    <input type="text" name="emailOrPhone" [(ngModel)]="emailOrPhone" placeholder="Enter Email or Phone (optional)" />
+    <button type="submit">Track Order</button>
+  </form>
+
+  <div *ngIf="orderStatus">
+    <h3>Status: {{ orderStatus }}</h3>
+    <p>📅 Estimated Delivery: {{ estimatedDelivery }}</p>
+
+    <!-- 📊 Order Progress Bar -->
+    <div class="progress-bar">
+      <div [class.active]="step >= 1">Ordered</div>
+      <div [class.active]="step >= 2">Packed</div>
+      <div [class.active]="step >= 3">Shipped</div>
+      <div [class.active]="step >= 4">Delivered</div>
+    </div>
+  </div>
+
+  <div *ngIf="notFound" class="error">❌ Order not found. Please check your Order ID.</div>
+</div>
